@@ -16,8 +16,8 @@ const dynamoDB = new AWS.DynamoDB();
 
 async function listAllBuckets() {
   try {
-    const res = await s3.listBuckets().promise();
-    console.log("Bucket list", res.Buckets);
+    const resp = await s3.listBuckets().promise();
+    console.log("Bucket list", resp.Buckets);
   } catch (error) {
     console.log("Error listing buckets", error);
   }
@@ -25,42 +25,32 @@ async function listAllBuckets() {
 
 async function createBucket(bucketName) {
   try {
-    const res = await s3.createBucket({ Bucket: bucketName }).promise();
-    console.log("Created Bucket", res);
+    const resp = await s3.createBucket({ Bucket: bucketName }).promise();
+    console.log("Bucket created", resp);
   } catch (error) {
-    console.log("Error in creating new bucket", error);
+    console.log("Error creating bucket", error);
   }
 }
 
 async function describeInstances() {
   try {
-    const res = await ec2.describeInstances().promise();
-    console.log("Instance Details", res.Reservations[0].Instances);
+    const resp = await ec2.describeInstances().promise();
+    console.log("Instance details", resp.Reservations[0].Instances);
   } catch (error) {
-    console.log("Error describing Instances", error);
+    console.log("Error describing Instance", error);
   }
 }
 
 async function getUserDetails() {
   try {
-    const res = await iam.getUser().promise();
-    console.log("User Details", res);
+    const resp = await iam.getUser().promise();
+    console.log("user details", resp);
   } catch (error) {
-    console.log("Error getting User details", error);
+    console.log("Error getting user details", error);
   }
 }
 
-async function getDynamoDBInfo() {
-  try {
-    const res = await dynamoDB.listTables.promise();
-    console.log("DynamoDB Table Info", res.TableNames);
-  } catch (error) {
-    console.log("Error getting User details", error);
-  }
-}
-
-listAllBuckets();
-// createBucket("nodejssdk.bucket2.diptobiswas")
-describeInstances();
-getUserDetails();
-getDynamoDBInfo();
+// createBucket("nodejssdk.bucket5.diptobiswas");
+// listAllBuckets();
+// describeInstances();
+// getUserDetails();
